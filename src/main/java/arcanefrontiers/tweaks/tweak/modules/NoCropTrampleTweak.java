@@ -17,6 +17,11 @@ public final class NoCropTrampleTweak implements TweakModule {
     }
 
     private void onFarmlandTrample(BlockEvent.FarmlandTrampleEvent event) {
-        event.setCanceled(true);
+        if (event.getState() != null) {
+            boolean shouldBlock = CropTrampleConfig.shouldBlockTrample(event.getState().getBlock());
+            if (shouldBlock) {
+                event.setCanceled(true);
+            }
+        }
     }
 }
